@@ -1,4 +1,10 @@
 
+v0.19.6
+-------
+
+New: MultiSearch class, fast search a string for large dictionnaries, based on Aho-Corasick state-machine
+
+
 v0.19.5
 -------
 

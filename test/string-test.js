@@ -1517,8 +1517,20 @@ describe( "Fuzzy string matching" , () => {
 describe( "MultiSearch" , () => {
 
 	it( "basic test" , () => {
-		const multiSearch = new string.MultiSearch( { searchItems: [ 'sally' ,'sells' , 'seashell' ] } ) ;
-		expect( multiSearch.search( 'hello sally' ) ).to.equal( [ { end: 10, matches: [ 'sally' ] } ] ) ;
+		let multiSearch = new string.MultiSearch( [ 'sea' , 'shell' , 'seashell' , 'fish' ] ) ;
+		//console.log( "multiSearch:" , multiSearch ) ;
+
+		expect( multiSearch.test( 'this is a horse' ) ).to.be( false ) ;
+		expect( multiSearch.search( 'this is a horse' ) ).to.equal( null ) ;
+
+		expect( multiSearch.test( 'this is a fish' ) ).to.be( true ) ;
+		expect( multiSearch.search( 'this is a fish' ) ).to.equal( [ { end: 13 , matches: [ 'fish' ] } ] ) ;
+
+		expect( multiSearch.test( 'fishy' ) ).to.be( true ) ;
+		expect( multiSearch.search( 'fishy' ) ).to.equal( [ { end: 3 , matches: [ 'fish' ] } ] ) ;
+
+		expect( multiSearch.test( 'I like seashells' ) ).to.be( true ) ;
+		expect( multiSearch.search( 'I like seashells' ) ).to.equal( [ { end: 9 , matches: [ 'sea' ] } , { end: 14 , matches: [ 'seashell' , 'shell' ] } ] ) ;
 	} ) ;
 
 	it( "... more extensive tests..." ) ;
