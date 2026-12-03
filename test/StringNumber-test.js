@@ -1,7 +1,7 @@
 /*
 	String Kit
 
-	Copyright (c) 2014 - 2021 Cédric Ronvel
+	Copyright (c) 2014 - 2026 Cédric Ronvel
 
 	The MIT License (MIT)
 
