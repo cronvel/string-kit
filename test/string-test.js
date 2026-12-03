@@ -1514,6 +1514,18 @@ describe( "Fuzzy string matching" , () => {
 
 
 
+describe( "MultiSearch" , () => {
+
+	it( "basic test" , () => {
+		const multiSearch = new string.MultiSearch( { searchItems: [ 'sally' ,'sells' , 'seashell' ] } ) ;
+		expect( multiSearch.search( 'hello sally' ) ).to.equal( [ { end: 10, matches: [ 'sally' ] } ] ) ;
+	} ) ;
+
+	it( "... more extensive tests..." ) ;
+} ) ;
+
+
+
 describe( "Natural sort" , () => {
 
 	it( "basic natural sort tests" , () => {
